@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Colaborari</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      text-align: center;
+      padding-top: 70px;
+    }
+
+     /* Header */
+     header{
+        display: flex;
+  justify-content: space-between; /* logo stânga, meniu hamburger dreapta */
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #0077b6, #38b000, #0077b6);
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+     }
+
+     nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+     }
+
+     nav ul li {
+        margin: 5px 15px;
+        
+     }
+
+     nav ul li a {
+        text-decoration: none;
+        color: #eef;
+        font-weight: bold;
+        transition: transform 0.3s ease;
+     }
+
+     nav ul li a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Hover - schimbă culoarea textului pentru efect subtil */
+nav ul li a:hover {
+  color: #a8ff00;
+}
+
+/* Optional: link activ cu linie permanentă */
+nav ul li a.active::after {
+  transform: translateX(-50%) scaleX(1);
+  background-color: #38b000;
+}
+
+nav ul li a:hover {
+      text-decoration: underline;
+    }
+    
+.logo img {
+    height: 75px;
+    width: auto;
+}
+
+.logo {
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -7px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+#menu-checkbox:checked ~ nav ul {
+  display: flex;
+}
+
+    h1 {
+      color: rgb(16, 14, 14); 
+      font-weight: bold;
+      font-size: 35px;
+    }
+    p {
+        font-weight: bold;
+    }
+
+    form {
+      border: 2px solid rgb(234, 238, 234); /* Bordură verde */
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 400px;
+      background: #fff;
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+      color: rgb(11, 14, 11); /* Etichete verzi */
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      width: 100%;
+      background: red;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #ff6f3c;
+    }
+
+    .policy {
+      color: red;
+      font-size: 14px;
+    }
+
+     /* Footer */
+     footer {
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer a {
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 24px;
+      transition: 0.3s;
+    }
+
+    footer a.youtube { color: #ff0000; }
+    footer a.facebook { color: #1877f2; }
+    footer a.instagram { color: #e1306c; }
+    footer a.twitter { color: #1da1f2; }
+    footer a.linkedin { color: #0a66c2; }
+    footer a.whatsapp { color: #25d366; }
+
+    footer a:hover {
+      opacity: 0.7;
+    }
+    /* MEDIA QUERIES */
+    @media (max-width: 768px) {
+      body {
+        margin: 20px;
+        background-color: #eef; /* fundal albastru deschis pe tablete */
+      }
+
+      header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 0 20px;
+
+    position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: 10000;
+  }
+
+  .logo img {
+    height: 60px;              /* ajustare mărime logo */
+    width: auto;
+  }
+  nav ul {
+    display: none;
+        flex-direction: column;
+        background: #0077b6; 
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        text-align: center;
+        padding: 10px;
+        border-radius: 0 0 10px 10px;
+        transition: transform 0.3s ease;
+  }
+
+  nav ul li a:hover {
+  color: #a8ff00;
+}
+
+  nav ul li {
+    margin: 10px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    margin-left: auto;  /* împinge iconița hamburger la dreapta */
+   
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+      form {
+        max-width: 90%;
+      }
+
+      h1 {
+        font-size: 22px;
+        color: green; /* Titlu devine verde pe tablete */
+      }
+
+      button {
+        font-size: 14px;
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        margin: 10px;
+        background-color:white; /* fundal roșiatic pe mobile */
+      }
+
+      h1 {
+        font-size: 18px;
+        color: rgb(3, 3, 20); /* Titlu devine albastru pe mobile */
+      }
+
+      form {
+        padding: 15px;
+      }
+
+      label {
+        font-size: 14px;
+      }
+
+      button {
+        font-size: 12px;
+        background-color: red; /* Buton verde pe mobil */
+      }
+    }
+  </style>
+</head>
+
+<!-- Header -->
+<header>
+
+<div class="logo">
+    <img src="imagini/logo-T-no-fundal.png" alt="logo">
+
+</div>
+<div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Hamburger -->
+
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="servicii.html">Servicii</a></li>
+<li><a href="platforma.html">Povestea Platformei</a></li>
+<li><a href="colaborari.html">Chef/Colaborari</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contact.html">Anunturi</a></li>
+
+</ul>
+</nav>
+</header>
+<body>
+
+  <h1>Chef & Colaborari</h1>
+  <p>Oferim oportunități de colaborare pentru profesioniștii din gastronomie. Înscrie-te și fă parte din evenimentele noastre.</p>
+
+  <!-- Formular colaborare -->
+  <form>
+    <label for="rol">Rol</label>
+    <select id="rol" name="rol">
+      <option value="">Selectează rol</option>
+      <option>Bucătar</option>
+      <option>Ajutor bucătar</option>
+      <option>Somelier</option>
+    </select>
+
+    <label for="exp">Experiență (ani)</label>
+    <input type="number" id="exp" name="exp">
+
+    <label for="portofoliu">Portofoliu</label>
+    <input type="text" id="portofoliu" name="portofoliu">
+
+    <label>CV</label>
+    <input type="file">
+
+    <label>ID Card</label>
+    <input type="file">
+
+    <label>Certificări</label>
+    <input type="file">
+
+    <label for="mesaj">Mesaj</label>
+    <textarea id="mesaj"></textarea>
+
+    <p><input type="checkbox"> Sunt de acord cu <span class="policy">politica de confidențialitate</span></p>
+
+    <button type="submit">Aplică acum</button>
+  </form>
+
+  <!-- Formular eveniment -->
+  <p>Transformă evenimentul tău într-o experiență culinară memorabilă! Rezervă un chef prin formularul nostru.</p>
+
+  <form>
+    <label for="nume">Nume</label>
+    <input type="text" id="nume" name="nume">
+
+    <label for="tel">Telefon</label>
+    <input type="tel" id="tel" name="tel">
+
+    <label for="locatie">Locație</label>
+    <select id="locatie">
+      <option>Acasă</option>
+      <option>Restaurant</option>
+      <option>Eveniment special</option>
+    </select>
+
+    <label for="inv">Număr de invitați</label>
+    <select id="inv">
+      <option>1-10</option>
+      <option>10-50</option>
+      <option>50+</option>
+    </select>
+
+    <label for="chef">Chef preferat</label>
+    <select id="chef">
+      <option>Oricare</option>
+      <option>Chef 1</option>
+      <option>Chef 2</option>
+    </select>
+
+    <label for="buget">Buget</label>
+    <input type="text" id="buget">
+
+    <label for="tip">Tip eveniment</label>
+    <input type="text" id="tip">
+
+    <label for="preferinte">Preferințe alimentare</label>
+    <input type="text" id="preferinte">
+
+    <label for="mesaj2">Mesaj</label>
+    <textarea id="mesaj2"></textarea>
+
+    <p><input type="checkbox"> Sunt de acord cu <span class="policy">politica de confidențialitate</span></p>
+
+    <button type="submit">Aplică acum</button>
+  </form>
+
+   <!-- Footer -->
+   <footer>
+    <a href="https://www.youtube.com/@chefadrianferdi" class="youtube"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.facebook.com/chef.ferdy" class="facebook"><i class="fab fa-facebook"></i></a>
+    <a href="Cel de private chhttps://www.instagram.com/_homie_chef_?igsh=djN3a3RxOWdqa2dr" class="instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+    <a href=" https://wa.me/message/NKPIOZ3362Y4J1" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('nav ul');
+  
+    // Toggle meniul la click pe buton
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navLinks.classList.toggle('active'); // active va afișa meniul
+    });
+  
+    // Prevenim închiderea dacă se face click în meniu
+    navLinks.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  
+    // Închide meniul dacă se face click în afara lui
+    function closeMenuIfOpen(e) {
+      if (navLinks.classList.contains('active') &&
+          !navLinks.contains(e.target) &&
+          !menuToggle.contains(e.target)) {
+        navLinks.classList.remove('active');
+      }
+    }
+  
+    document.addEventListener('click', closeMenuIfOpen);
+    document.addEventListener('touchstart', closeMenuIfOpen);
+  
+    // Închide meniul cu Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

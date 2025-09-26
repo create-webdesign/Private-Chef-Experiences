@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Chef Experiences</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+      margin: 0;
+      padding-top: 10px;
+  width: 100%;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #0077b6, #38b000, #0077b6);
+      padding: 15px;
+      text-align: center;
+      position: relative;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;       /* exemplu: înălțimea header-ului */
+  z-index: 1000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      margin: 5px 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+
+    nav ul li a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Hover - schimbă culoarea textului pentru efect subtil */
+nav ul li a:hover {
+  color: #a8ff00;
+}
+
+/* Optional: link activ cu linie permanentă */
+nav ul li a.active::after {
+  transform: translateX(-50%) scaleX(1);
+  background-color: #38b000;
+}
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+    
+      .logo img {
+      height: 70px;   /* ajustezi mărimea după poza ta */
+      width: auto;
+    }
+
+  
+    .logo {
+  background: ;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column; /* pentru a pune imaginea deasupra textului */
+  align-items: center;    /* centrează imaginea și textul */
+  justify-content: center;
+}
+
+    /* Burger button */
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      top: 15px;
+      right: 20px;
+    }
+
+    #menu-checkbox:checked + nav ul {
+    display: flex;
+}
+
+    /* Hero Section */
+    .hero {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  padding-top: 60px;  /* exact cât header-ul fix */
+  height: auto;
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.hero h1 {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 18px;
+  background: rgba(0,0,0,0.6);
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 90%;
+  line-height: 1.2;
+}
+
+    .content p {
+  margin-bottom: 25px;   /* mai mult spațiu între paragrafe */
+  font-size: 16px;
+  line-height: 1.8;      /* text mai aerisit */
+  font-weight: bold;
+}
+    /* Buton */
+    .btn {
+      display: inline-block;
+      background: red;
+      color: white;
+      padding: 12px 25px;
+      margin: 20px 0;
+      border-radius: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #ff6f3c;
+    }
+
+    /* Content */
+    .content {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .content p {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer a {
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 24px;
+      transition: 0.3s;
+    }
+
+    footer a.youtube { color: #ff0000; }
+    footer a.facebook { color: #1877f2; }
+    footer a.instagram { color: #e1306c; }
+    footer a.whatsapp { color: #25d366; }
+
+    footer a:hover {
+      opacity: 0.7;
+    }
+
+    /* Media Queries - Burger Menu */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: #0077b6; 
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        text-align: center;
+        padding: 10px;
+        border-radius: 0 0 10px 10px;
+        transition: transform 0.3s ease;
+      }
+
+      nav ul li a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Hover - schimbă culoarea textului pentru efect subtil */
+nav ul li a:hover {
+  color: #a8ff00;
+}
+
+/* Optional: link activ cu linie permanentă */
+nav ul li a.active::after {
+  transform: translateX(-50%) scaleX(1);
+  background-color: #38b000;
+}
+
+      nav ul li {
+        margin: 10px 0;
+      }
+
+      nav ul.active {
+    display: flex;
+  }
+      
+      .menu-toggle {
+        display: block;
+        margin-top: -5px;
+        margin-right: 10px;
+        font-size: 30px;
+      }
+
+      /* Checkbox trick */
+      #menu-checkbox:checked + nav ul {
+        display: flex;
+      }
+
+      .logo {
+        margin-right: 0px;
+        margin-top: -5px;
+        
+        
+      }
+
+      .logo img {
+    height: 60px;              /* ajustare mărime logo */
+    width: auto;
+  }
+      @media (max-width: 768px) {
+  .hero img {
+    width: 100%;
+    height: 100%;         /* ocupă tot containerul */
+    object-fit: cover; 
+  }
+
+  .hero {
+    padding-top: 50px;       /* elimină padding-ul superior */
+    height: 50vh;         /* container mai mic decât înainte */
+    position: relative;
+  }
+
+  .hero h1 {
+    font-size: 10px;        /* text mai mic și compact */
+    padding: 5px 10px;
+    line-height: 1.2;
+    max-width: 90%;          /* nu depășește imaginea */
+    background: rgba(0,0,0,0.5);
+    position: absolute;      /* rămâne suprapus peste imagine */
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+}
+
+.btn {
+    padding: 8px 14px;     /* mai mic decât pe desktop */
+    font-size: 10px;       /* text mai mic */
+  }
+      .content {
+    max-width: 100%;       /* nu ocupa toată lățimea ecranului */
+    margin: 0px auto;
+    padding: 20px;  
+    margin-top: -20px;      /* păstrează padding ca pe desktop */
+  }
+
+  .content p {
+    font-size: 16px;      /* păstrează fontul */
+    line-height: 1.8;     /* păstrează aerisirea */
+    margin-bottom: 25px;  /* spațiu între paragrafe */
+  }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <!-- Burger button -->
+    <div class="logo">
+      <img src="imagini/logo-T-no-fundal.png" alt="logo">
+    </div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Hamburger -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="servicii.html">Servicii</a></li>
+        <li><a href="platforma.html">Povestea Platformei</a></li>
+        <li><a href="colaborari.html">Chef/Colaboratori</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Anunțuri</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="imagini/profile imageeeee.jpg" alt="Chef Image">
+    <h1>Private Chefing & Fine Dining Experiences</h1>
+  </section>
+
+  <!-- Content -->
+  <section class="content">
+    <a href="http://127.0.0.1:5500/colaborari.html" class="btn">Rezervă un Chef / Aplică ca Chef</a>
+
+    <p>Antrenează-ți gustul cu un Bucătar la tine acasă.</p>
+    <p>Sunt bucătar de meserie pentru că iubesc mâncarea și arta de a găti. Pentru mine, gătitul nu este doar un proces, ci o experiență personală: fiecare preparat poartă cu el o parte din sufletul meu, dar și din experiența acumulată cu toate bucătăriile prin care am trecut.</p>
+    <p>Îmi doresc ca fiecare farfurie să fie mai mult decât hrană – să fie o amintire. Cred că mâncarea bună creează nostalgii, iar gustul pe care îl descoperi te va însoți mereu, reamintindu-ți de preparatele mele și de pasiunea din spatele lor.</p>
+    <p>Asta înseamnă pentru mine să Antrenăm Gustul: să transform fiecare rețetă într-o emoție, într-o poveste și într-o experiență memorabilă.</p>
+    <p>Mâncarea bună înseamnă nostalgie, iar pasiunea mea este să Antrenăm Gustul împreună.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <a href="https://www.youtube.com/@chefadrianferdi" class="youtube"><i class="fab fa-youtube"></i></a>
+  <a href="https://www.facebook.com/chef.ferdy" class="facebook"><i class="fab fa-facebook"></i></a>
+  <a href="Cel de private chhttps://www.instagram.com/_homie_chef_?igsh=djN3a3RxOWdqa2dr" class="instagram"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+  <a href=" https://wa.me/message/NKPIOZ3362Y4J1" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('nav ul');
+  
+    // Toggle meniul la click pe buton
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navLinks.classList.toggle('active'); // active va afișa meniul
+    });
+  
+    // Prevenim închiderea dacă se face click în meniu
+    navLinks.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  
+    // Închide meniul dacă se face click în afara lui
+    function closeMenuIfOpen(e) {
+      if (navLinks.classList.contains('active') &&
+          !navLinks.contains(e.target) &&
+          !menuToggle.contains(e.target)) {
+        navLinks.classList.remove('active');
+      }
+    }
+  
+    document.addEventListener('click', closeMenuIfOpen);
+    document.addEventListener('touchstart', closeMenuIfOpen);
+  
+    // Închide meniul cu Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

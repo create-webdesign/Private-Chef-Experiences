@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspirație din Bucătărie</title>
+  <style>
+    :root {
+      --header-height: 60px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #fff8f0;
+      color: #333;
+      line-height: 1.6;
+      padding-top: var(--header-height); /* ca să nu se suprapună headerul peste conținut */
+    }
+
+    /* Header fix */
+    header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      height: var(--header-height);
+      padding: 0 20px;
+      background: linear-gradient(90deg, #ff6f3c, #38b000, #0077b6);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+    }
+
+    /* Logo */
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    .logo {
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+    /* Nav-ul ascuns implicit pe mobil */
+    nav ul {
+      display: none;
+      flex-direction: column;
+      background: #0077b6;
+      position: absolute;
+      top: var(--header-height);
+      right: 0;
+      width: 200px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 0 0 10px 10px;
+      transition: transform 0.3s ease;
+    }
+
+    nav ul.active {
+      display: flex;
+    }
+
+    nav ul li {
+      margin: 10px 0;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.0rem;
+      transition: color 0.3s ease;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+    nav ul li a:hover {
+      color: #a8ff00;
+    }
+
+    /* Optional: link activ cu linie permanentă */
+nav ul li a.active::after {
+  transform: translateX(-50%) scaleX(1);
+  background-color: #38b000;
+}
+
+nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Buton meniu */
+    .menu-toggle {
+      display: block;
+      font-size: 28px;
+      cursor: pointer;
+      color: white;
+      margin-left: auto;
+      user-select: none;
+    }
+
+    .blog-post {
+  background-color:#fff3e6;
+  border-radius:12px;
+  overflow: visible; /* în loc de hidden ca să se vadă butonul */
+  padding:15px;
+  box-shadow:0 8px 15px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background:red;
+  color:white;
+  border:none;
+  border-radius:5px;
+  padding:5px 10px;
+  cursor:pointer;
+  z-index:10; /* să fie deasupra */
+}
+
+.delete-btn:hover {
+  background:#b30000;
+}
+
+      h1 { background-color: #ff6f3c; color:white; text-align:center; padding:50px 20px 20px 20px;font-weight: bold; }
+    h1 { font-family:'Georgia', serif; font-size:2.0rem; margin-bottom:10px; }
+    p { color:rgb(10, 9, 9); text-align:center; padding:40px 0px 20px 20px; font-size: 1.1rem; font-weight: bold;}
+
+    .search-container { text-align:center; padding:15px 20px; }
+    .search-container input { padding:10px 15px; width:300px; max-width:80%; border:none; border-radius:25px; font-size:1rem; }
+
+    .new-post { max-width:600px; margin:20px auto; padding:15px; background-color:#fff3e6; border-radius:12px; }
+    .new-post input, .new-post textarea { width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc; }
+    .new-post button { background-color:#ff6f3c; color:white; border:none; padding:10px 20px; border-radius:25px; cursor:pointer; }
+    .new-post button:hover { background-color:#ff4d00; }
+
+    main { max-width:1200px; margin:30px auto; padding:0 20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    .blog-post { background-color:#fff3e6; border-radius:12px; overflow:hidden; padding:15px; box-shadow:0 8px 15px rgba(0,0,0,0.1); }
+    .blog-post img { width:100%; height:200px; object-fit:cover; }
+    .blog-post-content h2 { margin-bottom:10px; color:#ff4d00; }
+    .blog-post-content p { font-size:0.95rem; color:#444; }
+
+     /* Buton ștergere */
+    .delete-btn { position:absolute; top:10px; right:10px; background:red; color:white; border:none; border-radius:5px; padding:5px 10px; cursor:pointer; }
+    .delete-btn:hover { background:#b30000; }
+
+     /* Footer */
+     footer {
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer a {
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 24px;
+      transition: 0.3s;
+    }
+
+    footer a.youtube { color: #ff0000; }
+    footer a.facebook { color: #1877f2; }
+    footer a.instagram { color: #e1306c; }
+    footer a.twitter { color: #1da1f2; }
+    footer a.linkedin { color: #0a66c2; }
+    footer a.whatsapp { color: #25d366; }
+
+    footer a:hover {
+      opacity: 0.7;
+    }
+    /* Desktop view */
+    @media(min-width: 768px) {
+      .menu-toggle {
+        display: none;
+        font-size: 30px;
+      }
+      nav ul {
+        display: flex !important;
+        position: static;
+        flex-direction: row;
+        background: none;
+        width: auto;
+        padding: 0;
+        border-radius: 0;
+        transition: transform 0.3s ease;
+      }
+
+      nav ul li a:hover {
+  color: #a8ff00;
+}
+
+  nav ul li {
+    margin: 10px 0;
+  }
+
+      nav ul li {
+        margin: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="imagini/logo-T-no-fundal.png" alt="logo">
+  </div>
+  <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Hamburger -->
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="servicii.html">Servicii</a></li>
+      <li><a href="platforma.html">Povestea Platformei</a></li>
+      <li><a href="colaborari.html">Chef/Colaborari</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Anunturi</a></li>
+    </ul>
+  </nav>
+  
+</header>
+
+    <h1>Inspirație din Bucătărie</h1>
+    <p>Rețete, idei și sfaturi pentru pasionații de gătit</p>
+ 
+  
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Caută rețete...">
+  </div>
+  
+  <div class="new-post">
+    <h3>Adaugă o postare</h3>
+    <input type="text" id="postTitle" placeholder="Titlu"><br>
+    <textarea id="postContent" placeholder="Scrie aici..." rows="4"></textarea><br>
+    <input type="file" id="postImage" accept="image/*" style="margin-bottom:10px;">
+    <button onclick="addPost()">Publică</button>
+  </div>
+ 
+  <main id="blog-posts">
+    <!-- Postările vor fi încărcate aici din JS -->
+  </main>
+  
+  
+
+<script>
+
+  
+const staticPosts = [
+    {title:"Pâine proaspătă de vară", content:"O rețetă simplă și rapidă cu legume de sezon, perfectă pentru zilele calde.", img:"imagini/paine.jpeg", isStatic:true},
+    {title:"Salată de vară", content:"Rețetă ușoară, perfectă pentru zilele călduroase.", img:"imagini/salata.jpeg", isStatic:true}
+  ];
+
+  if(!localStorage.getItem('blogPosts')) {
+    localStorage.setItem('blogPosts', JSON.stringify(staticPosts));
+  }
+
+  function loadPosts() {
+    const posts = JSON.parse(localStorage.getItem('blogPosts')) || [];
+    const main = document.getElementById('blog-posts');
+    main.innerHTML = '';
+    posts.forEach((post,index)=>{
+      const div=document.createElement('div');
+      div.classList.add('blog-post');
+      div.innerHTML = `
+        ${post.img ? `<img src="${post.img}" alt="${post.title}">` : ''}
+        <div class="blog-post-content">
+          <h2>${post.title}</h2>
+          <p>${post.content}</p>
+        </div>
+        ${!post.isStatic ? `<button class="delete-btn" data-index="${index}">Șterge</button>` : ''}
+      `;
+      main.appendChild(div);
+    });
+    document.querySelectorAll('.delete-btn').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        const idx = e.target.dataset.index;
+        deletePost(idx);
+      });
+    });
+  }
+
+  function addPost() {
+    const title=document.getElementById('postTitle').value.trim();
+    const content=document.getElementById('postContent').value.trim();
+    const imageInput=document.getElementById('postImage');
+    if(!title||!content) return alert("Completează titlul și conținutul!");
+    const posts=JSON.parse(localStorage.getItem('blogPosts'))||[];
+    if(imageInput.files && imageInput.files[0]){
+      const reader=new FileReader();
+      reader.onload=function(e){
+        posts.push({title,content,img:e.target.result,isStatic:false});
+        localStorage.setItem('blogPosts',JSON.stringify(posts));
+        loadPosts();
+      }
+      reader.readAsDataURL(imageInput.files[0]);
+    } else {
+      posts.push({title,content,img:'',isStatic:false});
+      localStorage.setItem('blogPosts',JSON.stringify(posts));
+      loadPosts();
+    }
+    document.getElementById('postTitle').value='';
+    document.getElementById('postContent').value='';
+    imageInput.value='';
+  }
+
+  function deletePost(index){
+    const posts=JSON.parse(localStorage.getItem('blogPosts'))||[];
+    posts.splice(index,1);
+    localStorage.setItem('blogPosts',JSON.stringify(posts));
+    loadPosts();
+  }
+
+  window.onload=loadPosts;
+
+ // --- SCRIPT pentru meniu mobil ---
+ const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  menuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navLinks.classList.toggle('active');
+  });
+
+  navLinks.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  function closeMenuIfOpen(e) {
+    if (navLinks.classList.contains('active') &&
+        !navLinks.contains(e.target) &&
+        !menuToggle.contains(e.target)) {
+      navLinks.classList.remove('active');
+    }
+  }
+
+  document.addEventListener('click', closeMenuIfOpen);
+  document.addEventListener('touchstart', closeMenuIfOpen);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+      navLinks.classList.remove('active');
+    }
+  });
+
+</script>
+
+ <!-- Footer -->
+ <footer>
+  <a href="https://www.youtube.com/@chefadrianferdi" class="youtube"><i class="fab fa-youtube"></i></a>
+  <a href="https://www.facebook.com/chef.ferdy" class="facebook"><i class="fab fa-facebook"></i></a>
+  <a href="Cel de private chhttps://www.instagram.com/_homie_chef_?igsh=djN3a3RxOWdqa2dr" class="instagram"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+  <a href=" https://wa.me/message/NKPIOZ3362Y4J1" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+</footer>
+</body>
+</html>
