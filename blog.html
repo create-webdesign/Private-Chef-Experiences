@@ -256,78 +256,71 @@ nav ul li a:hover {
     <!-- Postările vor fi încărcate aici din JS -->
   </main>
   
-  
+ <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
 <script>
+// Config Firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyCt6aejX18P8XO_9szYrATlPZ9mhhglpMM",
+  authDomain: "privatechefblog-214eb.firebaseapp.com",
+  projectId: "privatechefblog-214eb",
+  storageBucket: "privatechefblog-214eb.firebasestorage.app",
+  messagingSenderId: "444951327863",
+  appId: "1:444951327863:web:b415853c73970c01db4272",
+  measurementId: "G-DYMXSMK5RE"
+};
 
-  
-const staticPosts = [
-    {title:"Pâine proaspătă de vară", content:"O rețetă simplă și rapidă cu legume de sezon, perfectă pentru zilele calde.", img:"imagini/paine.jpeg", isStatic:true},
-    {title:"Salată de vară", content:"Rețetă ușoară, perfectă pentru zilele călduroase.", img:"imagini/salata.jpeg", isStatic:true}
-  ];
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
-  if(!localStorage.getItem('blogPosts')) {
-    localStorage.setItem('blogPosts', JSON.stringify(staticPosts));
+// Adaugă postare
+function addPost() {
+  const title = document.getElementById('postTitle').value.trim();
+  const content = document.getElementById('postContent').value.trim();
+  const imageInput = document.getElementById('postImage');
+  if(!title || !content){ alert("Completează titlul și conținutul!"); return; }
+
+  if(imageInput.files[0]){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      db.collection("blogPosts").add({ title, content, img:e.target.result, timestamp: firebase.firestore.FieldValue.serverTimestamp() })
+        .then(()=>loadPosts());
+    }
+    reader.readAsDataURL(imageInput.files[0]);
+  } else {
+    db.collection("blogPosts").add({ title, content, img:'', timestamp: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(()=>loadPosts());
   }
 
-  function loadPosts() {
-    const posts = JSON.parse(localStorage.getItem('blogPosts')) || [];
-    const main = document.getElementById('blog-posts');
-    main.innerHTML = '';
-    posts.forEach((post,index)=>{
-      const div=document.createElement('div');
+  document.getElementById('postTitle').value='';
+  document.getElementById('postContent').value='';
+  imageInput.value='';
+}
+
+// Încarcă postări
+function loadPosts() {
+  const main = document.getElementById('blog-posts');
+  main.innerHTML='';
+  db.collection("blogPosts").orderBy("timestamp","desc").get().then(snapshot=>{
+    snapshot.forEach(doc=>{
+      const post = doc.data();
+      const div = document.createElement('div');
       div.classList.add('blog-post');
-      div.innerHTML = `
+      div.innerHTML=`
         ${post.img ? `<img src="${post.img}" alt="${post.title}">` : ''}
         <div class="blog-post-content">
           <h2>${post.title}</h2>
           <p>${post.content}</p>
         </div>
-        ${!post.isStatic ? `<button class="delete-btn" data-index="${index}">Șterge</button>` : ''}
       `;
       main.appendChild(div);
     });
-    document.querySelectorAll('.delete-btn').forEach(btn=>{
-      btn.addEventListener('click',e=>{
-        const idx = e.target.dataset.index;
-        deletePost(idx);
-      });
-    });
-  }
+  });
+}
 
-  function addPost() {
-    const title=document.getElementById('postTitle').value.trim();
-    const content=document.getElementById('postContent').value.trim();
-    const imageInput=document.getElementById('postImage');
-    if(!title||!content) return alert("Completează titlul și conținutul!");
-    const posts=JSON.parse(localStorage.getItem('blogPosts'))||[];
-    if(imageInput.files && imageInput.files[0]){
-      const reader=new FileReader();
-      reader.onload=function(e){
-        posts.push({title,content,img:e.target.result,isStatic:false});
-        localStorage.setItem('blogPosts',JSON.stringify(posts));
-        loadPosts();
-      }
-      reader.readAsDataURL(imageInput.files[0]);
-    } else {
-      posts.push({title,content,img:'',isStatic:false});
-      localStorage.setItem('blogPosts',JSON.stringify(posts));
-      loadPosts();
-    }
-    document.getElementById('postTitle').value='';
-    document.getElementById('postContent').value='';
-    imageInput.value='';
-  }
-
-  function deletePost(index){
-    const posts=JSON.parse(localStorage.getItem('blogPosts'))||[];
-    posts.splice(index,1);
-    localStorage.setItem('blogPosts',JSON.stringify(posts));
-    loadPosts();
-  }
-
-  window.onload=loadPosts;
-
+window.onload=loadPosts;
  // --- SCRIPT pentru meniu mobil ---
  const menuToggle = document.getElementById('menu-toggle');
   const navLinks = document.getElementById('nav-links');
