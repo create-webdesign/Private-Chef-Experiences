@@ -8,97 +8,88 @@
         <style>
     
     * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-     background-color: #f5f5f5;
-     color: #333;
-     line-height: 1.6;
-     margin: 0;
-     padding-top: 70px;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+  padding-top: 70px; /* pentru spațiu sub navbar fix */
+}
 
-     /* Header */
-
-     header {
-      display: flex;
-  justify-content: space-between; /* logo stânga, meniu hamburger dreapta */
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  padding: 0 20px;
-  height: 60px;
+  background-color: #f0f0f0; /* 🔹 gri deschis */
+  padding: 15px 40px;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(90deg, #0077b6, #38b000, #0077b6);
   z-index: 1000;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    nav ul li {
-      margin: 5px 15px;
-    }
-
-    nav ul li a {
-      text-decoration: none;
-      color: white;
-      font-weight: bold;
-      transition: transform 0.3s ease;
-    }
-
-    nav ul li a:hover::after {
-  transform: translateX(-50%) scaleX(1);
+  border-bottom: 1px solid #ccc;
 }
 
-/* Hover - schimbă culoarea textului pentru efect subtil */
-nav ul li a:hover {
-  color: #a8ff00;
+/* Logo */
+.logo img {
+  height: 70px;
+  width: auto;
 }
 
-/* Optional: link activ cu linie permanentă */
-nav ul li a.active::after {
-  transform: translateX(-50%) scaleX(1);
-  background-color: #38b000;
-}
-
-    nav ul li a:hover {
-      text-decoration: underline;
-    }
-    
-      .logo img {
-      height: 70px;   /* ajustezi mărimea după poza ta */
-      width: auto;
-    }
-
-  
-    .logo {
-  padding: 5px 10px;
-  border-radius: 5px;
+.logo {
   display: flex;
-  flex-direction: column; /* pentru a pune imaginea deasupra textului */
-  align-items: center;    /* centrează imaginea și textul */
+  align-items: center;
   justify-content: center;
-  margin-top: -10px;
 }
 
+/* Meniu principal */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+nav ul li {
+  display: inline-block;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #000;
+  border: 1px solid #000;
+  padding: 8px 18px;
+  border-radius: 50px; /* 🔹 butoane ovale */
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+/* Hover */
+nav ul li a:hover {
+  background-color: #333;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Link activ */
+nav ul li a.active {
+  background-color: #333;
+  color: white;
+}
+
+/* Meniu mobil (opțional) */
 .menu-toggle {
   display: none;
-  font-size: 24px;
-  color: white;
-  cursor: pointer;
 }
+
 
 .hero {
   display: flex;
@@ -133,7 +124,7 @@ nav ul li a.active::after {
 }
 
 .card {
-  background: linear-gradient( #e74c3c);
+  background: ;
   border-radius: 20px;
   box-shadow: 0 6px 15px rgba(15, 10, 10, 0.2);
   overflow: hidden;
@@ -170,23 +161,29 @@ nav ul li a.active::after {
 
 .casete-servicii {
   display: flex;
-  justify-content: space-between;  /* spațiu egal între carduri */
-  flex-wrap: wrap;                 /* ca să nu se rupă designul pe ecrane mai mici */
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 15px;
-  max-width: 1000px;                /* container mai mic */
-  margin: 50px auto;               /* centrare pe pagină */
+  max-width: 1000px;
+  margin: 50px auto;
+  align-items: stretch; /* Toate cardurile au aceeași înălțime */
 }
 
 .casete-servicii .card {
-  flex: 1 1 calc(20% - 15px);      /* 5 carduri pe rând */
+  flex: 1 1 calc(20% - 15px);  /* 5 carduri pe rând */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   text-align: center;
   border-radius: 12px;
   overflow: hidden;
+  background: #fff;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  background-color: linear-gradient(90deg, #0077b6, #38b000, #e74c3c);
   padding: 10px;
+  border-top: 6px solid transparent;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border-top: 6px solid transparent; /* aici vine accentul de culoare */
+  min-height: 340px;
 }
 
 /* Hover elegant */
@@ -195,28 +192,45 @@ nav ul li a.active::after {
   box-shadow: 0 6px 18px rgba(0,0,0,0.15);
 }
 
-/* Culori pentru accente */
-
-
+/* imagine uniformă */
 .casete-servicii .card img {
   width: 100%;
-  height: auto;
+  height: 130px;
+  object-fit: cover;
   border-radius: 8px;
+  margin-bottom: 10px;
 }
 
-.casete-servicii .card p {
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
+/* titlu aliniat pe rând fix */
 .casete-servicii .card h3 {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: bold;
-  margin: 10px 0 5px 0;
   color: #110b0b;
+  line-height: 1.2;
+  text-align: center;
+  min-height: 40px;  /* înălțime egală pentru toate titlurile */
+  display: flex;
+  align-items: center;  /* centru vertical */
+  justify-content: center; /* centru orizontal */
+  margin-bottom: 6px;
+  margin-top: 0;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
 }
 
+/* text */
+.casete-servicii .card p {
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 6px;
+  flex-grow: 1;
+}
+
+/* accent de culoare */
+.casete-servicii .card:nth-child(1) { border-top-color: #0077b6; }
+.casete-servicii .card:nth-child(2) { border-top-color: #38b000; }
+.casete-servicii .card:nth-child(3) { border-top-color: #e74c3c; }
+.casete-servicii .card:nth-child(4) { border-top-color: #f39c12; }
+.casete-servicii .card:nth-child(5) { border-top-color: #8e44ad; }
 .sectiune-galerie {
   max-width: 1000px;
   margin: 60px auto;
@@ -332,243 +346,261 @@ footer {
 
 /* Responsive pentru mobil */
 
-@media (max-width: 1024px) {
-    .galerie {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 600px;
-  }
-  .galerie img {
-    max-height: 150px;
-  }
-
-  .testimoniale-galerie {
-    grid-template-columns: 1fr; /* 1 poză pe rând mobil */
-    max-width: 90%;
-    gap: 10px;
-  }
-
-  .sectiune-testimoniale h1 {
-    font-size: 24px; /* text mai mic pe mobil */
-    margin-bottom: 25px;
-  }
-}
-
 @media (max-width: 768px) {
 
-    body {
-    padding-top: 60px; /* înălțimea header-ului */
-  }
+/* Body padding pentru header fix */
+body {
+  padding-top: 60px; /* înălțimea header-ului */
+}
 
-  /* Hero / prima secțiune */
-  .sectiune:first-of-type {
-    margin-top: 0;     /* eliminăm orice margină negativă */
-  }
-     /* Header - meniul devine vertical și compact */
-  header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    height: 60px;
-    padding: 0 20px;
-
-    position: fixed;
+/* Header fix și compact */
+header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: var(--header-height);
   z-index: 10000;
-  }
-
-  .logo img {
-    height: 60px;              /* ajustare mărime logo */
-    width: auto;
-  }
-  nav ul {
-    display: none;
-        flex-direction: column;
-        background: #0077b6; 
-        position: absolute;
-        top: 60px;
-        right: 0;
-        width: 200px;
-        text-align: center;
-        padding: 10px;
-        border-radius: 0 0 10px 10px;
-        transition: transform 0.3s ease;
-  }
-
-  nav ul li a:hover {
-  color: #a8ff00;
 }
 
-  nav ul li {
-    margin: 10px 0;
-  }
+.logo img {
+  height: 60px;
+  width: auto;
+}
 
-  #menu-checkbox:checked ~ nav ul {
+/* Meniu mobil vertical */
+nav ul {
+  display: none;
+  flex-direction: column;
+  background-color: #ffffff;
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 220px;
+  text-align: left;
+  padding: 15px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  gap: 6px;
+}
+
+/* Linkuri compacte, cu hover */
+nav ul li a {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;        
+  font-weight: bold;
+  font-size: 13px;         
+  color: #090b0b;          
+  background-color: #ffffff;
+  border: 2px solid #090a0a;
+  border-radius: 18px;     
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin-bottom: 3px;
+}
+
+nav ul li a:hover {
+  background-color: #333;
+  color: #ffffff;
+}
+
+/* Iconițe doar pe mobil */
+nav ul li a::before {
+  display: inline-block;
+  width: 20px; 
+  margin-right: 6px;
+  text-align: center;
+}
+
+nav ul li:nth-child(1) a::before { content: "🏠"; } /* Home */
+nav ul li:nth-child(2) a::before { content: "📖"; } /* Povestea Platformei */
+nav ul li:nth-child(3) a::before { content: "🍽️"; } /* Servicii */
+nav ul li:nth-child(4) a::before { content: "👨‍🍳"; } /* Chefii/Colaboratori */
+nav ul li:nth-child(5) a::before { content: "📢"; } /* Anunturi */
+nav ul li:nth-child(6) a::before { content: "📝"; } /* Blog */
+nav ul li:nth-child(7) a::before { content: "✉️"; } /* Contact */
+
+/* Afisare meniu la toggle */
+nav ul.active {
   display: flex;
 }
 
-  .menu-toggle {
-    display: block;
+/* Hamburger icon */
+.menu-toggle {
+  display: block;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
     font-size: 30px;
+    color: #000;
     cursor: pointer;
-    color: white;
-    margin-left: auto;  /* împinge iconița hamburger la dreapta */
-   
-  }
+    z-index: 1001;
+}
 
-  nav ul.active {
-    display: flex;
-  }
-
-/* --- Hero --- */
+/* Hero și text redus */
 .hero {
-    flex-direction: column;
-    text-align: center;
-    padding: 30px 15px;
-  }
+  flex-direction: column;
+  text-align: center;
+  padding: 30px 15px;
+}
 
-  .hero-text {
-    max-width: 95%;
-    margin: 0 auto;
-  }
+.hero-text {
+  max-width: 95%;
+  margin: 0 auto;
+}
 
-  .hero-text h1 {
-    font-size: 10px;     /* titlu mai mic */
-    line-height: 1.2;
-    margin-bottom: 10px;
-  }
+.hero-text h1 {
+  font-size: 18px;     
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
 
-  .hero-text p {
-    font-size: 14px;     /* text mai mic */
-    line-height: 1.3;
-    margin-bottom: 15px;
-  }
+.hero-text p {
+  font-size: 14px;     
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
 
-  /* --- Sectiuni --- */
-  .sectiune {
-    flex-direction: column;
-    gap: 20px;
-    text-align: center;
-    margin: 30px 10px;
+/* Galerie – versiune compactă pentru ecrane mici */
 
-  }
+.sectiune-galerie h1 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #0b0b0b;
+  text-shadow:  text-shadow: 1px 1px 4px rgba(0,0,0,0.4);; 
+}
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 poze pe rând */
+  gap: 8px;
+  max-width: 95%;
+  margin: 0 auto;
+}
 
-  .sectiune img {
-    width: 80%;
-    max-width: 250px;    /* imagine mai mică */
-    margin: 0 auto;
-  }
+.galerie img {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* toate pătrate, la aceeași înălțime */
+  object-fit: cover; /* imaginea se decupează frumos */
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
 
-  .sectiune .text {
-    max-width: 90%;
-    margin: 0 auto;
-  }
+.galerie img:hover {
+  transform: scale(1.03);
+}
 
-  .sectiune .text h1 {
-    font-size: 22px;     /* titlu mai mic */
-    margin-bottom: 8px;
-  }
+/* --- Carduri servicii - responsive --- */
+.casete-servicii {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 carduri pe rând */
+  gap: 12px;
+  max-width: 100%;
+  margin: 20px auto;
+  justify-items: center;
+}
 
-  .sectiune .text h2 {
-    font-size: 16px;     /* subtitlu mai mic */
-    margin-bottom: 6px;
-  }
+.casete-servicii .card {
+  width: 100%;
+  max-width: 160px;
+  text-align: center;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  padding: 8px;
+  border-top: 4px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 260px; /* toate cardurile egale */
+}
 
-  .sectiune .text p {
-    font-size: 13px;     /* text mai mic */
-    line-height: 1.3;
-    margin-bottom: 8px;
-  }
+.casete-servicii .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
 
-  /* --- Carduri servicii --- */
-  .casete-servicii {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 carduri pe rând */
-    gap: 10px;
-    max-width: 100%;       /* ocupă toată lățimea containerului */
-    margin: 20px auto;
-    justify-items: center;
-  }
+.casete-servicii .card img {
+  width: 100%;
+  height: 100px; /* imagine uniformă */
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
 
-  .casete-servicii .card {
-    width: 100%;
-    max-width: 150px;      /* dimensiune mai mică, ca să încapă două carduri */
-    text-align: center;
-    padding: 10px;
-    font-size: 13px;
-  }
+.casete-servicii .card h3 {
+  font-size: 13px;
+  font-weight: bolder;
+  margin: 4px 0;
+  color: #111;
+  line-height: 1.2;
+  min-height: 32px; /* aliniere uniformă */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  
+}
 
-  .casete-servicii .card h3 {
-    font-size: 14px;
-    margin-bottom: 5px;
-  }
+.casete-servicii .card p {
+  font-size: 11px;
+  line-height: 1.3;
+  flex-grow: 1;
+}
 
-  .casete-servicii .card p {
-    font-size: 12px;
-    line-height: 1.3;
-  }
 
-  .sectiune-testimoniale {
+
+/* Culori accentate */
+.casete-servicii .card:nth-child(1) { border-top-color: #0077b6; }
+.casete-servicii .card:nth-child(2) { border-top-color: #38b000; }
+.casete-servicii .card:nth-child(3) { border-top-color: #e74c3c; }
+.casete-servicii .card:nth-child(4) { border-top-color: #f39c12; }
+.casete-servicii .card:nth-child(5) { border-top-color: #8e44ad; }
+/* Testimoniale */
+.sectiune-testimoniale {
   max-width: 1000px;
   margin: 60px auto;
   text-align: center;
 }
 
 .sectiune-testimoniale h1 {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: bold;
   margin-bottom: 40px;
   color: #0b0e10;
   text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
 }
 
-/* Galerie testimoniale - 4 poze pe un rând */
 .testimoniale-galerie {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  max-width: 800px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-width: 90%;
   margin: 0 auto;
 }
 
 .testimoniale-galerie img {
   width: 100%;
-  border-radius: 12px;
+  max-height: 120px;
   object-fit: cover;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
+  border-radius: 12px;
 }
 
-.testimoniale-galerie img:hover {
-  transform: scale(1.05);
+.buton-programeaza {
+  padding: 12px 30px;
+  font-size: 18px;
 }
 
-  .testimoniale-galerie {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 pe rând */
-    gap: 10px;
-    max-width: 90%;
-    margin: 0 auto;
-  }
-
-  .testimoniale-galerie img {
-    width: 100%;
-    max-height: 120px; /* toate imaginile la aceeași înălțime */
-    object-fit: cover;
-    border-radius: 12px;
-  }
-
-  .sectiune-testimoniale h1 {
-    font-size: 22px; /* text mai mic pe mobil */
-    margin-bottom: 20px;
-  }
-
-  .buton-programeaza {
-    padding: 12px 30px;
-    font-size: 18px;
-  }
 }
 
 
@@ -585,11 +617,12 @@ footer {
     <nav>
         <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="servicii.html">Servicii</a></li>
             <li><a href="platforma.html">Povestea Platformei</a></li>
-            <li><a href="colaborari.html">Chef/Colaboratori</a></li>
+            <li><a href="servicii.html" class="active">Servicii</a></li>
+            <li><a href="colaborari.html">Chef/Colaborari</a></li>
+            <li><a href="anunturi.html">Anunturi</a></li>
             <li><a href="blog.html">Blog</a></li>
-            <li><a href="contact.html">Anunturi</a></li>
+            <li><a href="">Contact</a></li>
         </ul>
     </nav>
  </header>
@@ -603,37 +636,36 @@ footer {
     </section>
 
     <section class="casete-servicii">
-        <div class="card">
-          <img src="imagini/plating.jpeg" alt="Serviciu 1" class="mic">
-          <h3>Evenimente Private</h3>
-          <p> Oferim mâncăruri uimitoare și servicii excepționale, făcând evenimentele tale private de neuitat! Garantăm excelența.</p>
-        </div>
-        <div class="card">
-          <img src="imagini/front-view-delicious-food-arrangement.jpg" alt="Serviciu 2">
-          <h3>Nunti/Botez</h3>
-          <p>Creăm meniuri unice care reflectă povestea ta de dragoste, asigurându-ne că sărbătoarea de nuntă este la fel de memorabilă ca și jurămintele tale.</p>
-        </div>
-        <div class="card">
-          <img src="imagini/assortment-snacks-drinks.jpg" alt="Serviciu 3">
-          <h3>Aniversare</h3>
-          <p>Spune la revedere stresului de a gătit ! Serviciul nostru de pregătire a mesei a încântat clienții, oferind mâncăruri gata de consum.</p>
-        </div>
-        <div class="card">
-          <img src="imagini/chef-plating-gourmet-food.jpg" alt="Serviciu 4">
-          <h3>Catering</h3>
-          <p>Trebuie să impresionezi la următorul tău eveniment corporate? Echipa noastră creează meniuri rafinate, asigurând  servicii fără probleme pentru oaspeții dvs.</p>
-        </div>
-        
-      </section>
-
+      <div class="card">
+        <img src="imagini/plating.jpeg" alt="Serviciu 1" class="mic">
+        <h3>Evenimente Private/Catering</h3>
+        <p>Fie că este vorba de cine intime, petreceri private sau evenimente corporate, ne ocupăm de tot: de la meniu și prezentare, până la servire impecabilă, pentru ca tu și invitații tăi să vă bucurați de fiecare moment.</p>
+      </div>
+      <div class="card">
+        <img src="imagini/front-view-delicious-food-arrangement.jpg" alt="Serviciu 2">
+        <h3>Cursuri privata la domiciliu/Master Class</h3>
+        <p>Îmbogățește-ți abilitățile culinare cu lecții private la domiciliu.Experiențe practice, sfaturi profesionale și demonstrații pas cu pas pentru a transforma gătitul într-o adevărată artă.</p>
+      </div>
+      <div class="card">
+        <img src="imagini/chef-plating-gourmet-food.jpg" alt="Serviciu 4">
+        <h3>Bucatar personal la domiciliu</h3>
+        <p>Transformă o zi obișnuită într-o experiență culinară. Un bucătar profesionist vine la tine acasă și pregătește mese proaspete, personalizate după gusturile tale, fără grija cumpărăturilor sau gătitului.</p>
+      </div>
+      <div class="card consultatie">
+        <img src="imagini/consultatie n.png" alt="Serviciu 5">
+        <h3>Consultatie</h3>
+        <p>Doriti consultatie despre eveniment? Aveți încredere în noi pentru sfaturi culinare de specialitate adaptate în mod specific nevoilor și preferințelor dvs.</p>
+      </div>
+     
+  </section>
       <div class="sectiune-galerie">
         <h1>Credem că cele mai bune momente ale zilei se întâmplă între mușcături.</h1>
       
         <div class="galerie">
-          <img src="imagini/poza1.jpeg" alt="Poza 1">
-          <img src="imagini/poza inlocuita.jpeg" alt="Poza 2">
+          <img src="imagini/sushi5.jpeg" alt="Poza 1">
+          <img src="imagini/poza1.jpeg" alt="Poza 2">
           <img src="imagini/poza3.jpeg" alt="Poza 3">
-          <img src="imagini/poza4.jpeg" alt="Poza 4">
+          <img src="imagini/plateing.jpeg" alt="Poza 4">
           <img src="imagini/poza5.jpeg" alt="Poza 5">
           <img src="imagini/poza6.jpeg" alt="Poza 6">
         </div>

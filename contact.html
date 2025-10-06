@@ -1,392 +1,272 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anunturi Bucătari/Evenimente</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact</title>
+<style>
+:root {
+  --header-height: 60px;
+}
 
 * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding top:0 ;
-      background: #f8f9fa;
-      color: #222;
-      padding-top: 70px;
-    }
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
-    /* Header */
+body {
+  background-color: #fff8f0;
+  color: #333;
+  line-height: 1.6;
+  padding-top: var(--header-height);
+}
 
-    header{
-        display: flex;
-  justify-content: space-between; /* logo stânga, meniu hamburger dreapta */
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  padding: 0 20px;
-  height: 60px;
+  background-color: #f0f0f0;
+  padding: 12px 40px;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(90deg, #0077b6, #38b000, #0077b6);
   z-index: 1000;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
-
-    nav ul {
-        list-style: none;
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-     }
-
-     nav ul li {
-        margin: 5px 15px;
-        
-     }
-
-     nav ul li a {
-        text-decoration: none;
-        color: #eef;
-        font-weight: bold;
-        transition: transform 0.3s ease;
-     }
-
-     nav ul li a:hover::after {
-  transform: translateX(-50%) scaleX(1);
+  border-bottom: 1px solid #ccc;
 }
 
-/* Hover - schimbă culoarea textului pentru efect subtil */
-nav ul li a:hover {
-  color: #a8ff00;
-}
-
-/* Optional: link activ cu linie permanentă */
-nav ul li a.active::after {
-  transform: translateX(-50%) scaleX(1);
-  background-color: #38b000;
-}
-
-nav ul li a:hover {
-      text-decoration: underline;
-    }
-    
 .logo img {
-    height: 75px;
-    width: auto;
+  height: 60px;
+  width: auto;
 }
 
-.logo {
-    padding: 5px 10px;
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: -7px;
+/* Nav */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
 }
 
+nav ul li a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  border: 1px solid #000;
+  padding: 8px 18px;
+  border-radius: 50px;
+  background-color: #f9f9f9;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  background-color: #333;
+  color: white;
+  transform: scale(1.05);
+}
+
+nav ul li a.active {
+  background-color: #333;
+  color: white;
+}
+
+/* Menu toggle */
 .menu-toggle {
   display: none;
-  font-size: 24px;
-  color: white;
+  font-size: 28px;
   cursor: pointer;
+  color: #000;
 }
 
-#menu-checkbox:checked ~ nav ul {
+/* Contact Section */
+.contact-container {
+  max-width: 900px;
+  margin: 100px auto 50px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.contact-container h1 {
+  font-size: 2rem;
+  color: #ff6f3c;
+  margin-bottom: 20px;
+}
+
+.contact-container p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.contact-info {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
 }
-    
 
-    /* Titlu */
-    h2 {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 28px;
-    }
+.contact-info a {
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  border: 2px solid #000;
+  border-radius: 25px;
+  padding: 8px 12px;
+  transition: all 0.3s ease;
+}
 
-    /* Formular */
-    .form-container {
-      max-width: 500px;
-      margin: 20px auto;
-      background: #fff;
-      padding: 20px;
-      border-radius: 15px;
-      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
-    }
+.contact-info a:hover {
+  background-color: #333;
+  color: #fff;
+  transform: scale(1.05);
+}
 
-    .form-container input, .form-container select {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+}
 
-    .form-container button {
-      width: 100%;
-      padding: 12px;
-      background: red;
-      color: white;
-      font-size: 16px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
 
-    .form-container button:hover {
-      background: #ff6f3c;
-    }
-
-    /* Anunțuri */
-    .announcements {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      max-width: 1100px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    .announcement-card {
-      background: #fff;
-      border-radius: 15px;
-      padding: 20px;
-      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
-      border-left: 6px solid #38b000;
-      transition: 0.3s;
-    }
-
-    .announcement-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .announcement-card h3 {
-      margin: 0 0 10px;
-      color: #0077b6;
-    }
-
-    .announcement-card p {
-      margin: 6px 0;
-      font-size: 15px;
-      line-height: 1.4;
-    }
-
-    /* Contact */
-    .contact-btn {
-      display: block;
-      width: fit-content;
-      margin: 30px auto;
-      padding: 12px 25px;
-      background: red;
-      color: white;
-      font-size: 18px;
-      font-weight: bold;
-      border-radius: 50px;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-
-    .contact-btn:hover {
-      transform: scale(1.05);
-      background-color: #ff6f3c; /* schimbă la hover */
-      color: white;
-    }
-
-     /* Footer */
-     footer {
-      text-align: center;
-      padding: 20px;
-    }
-
-    footer a {
-      margin: 0 10px;
-      text-decoration: none;
-      font-size: 24px;
-      transition: 0.3s;
-    }
-
-    footer a.youtube { color: #ff0000; }
-    footer a.facebook { color: #1877f2; }
-    footer a.instagram { color: #e1306c; }
-    footer a.twitter { color: #1da1f2; }
-    footer a.linkedin { color: #0a66c2; }
-    footer a.whatsapp { color: #25d366; }
-
-    footer a:hover {
-      opacity: 0.7;
-    }
-    /* Media Queries */
-    @media (max-width: 768px) {
-      header {
-    flex-direction: row;
+@media(max-width: 768px) {
+  header {
+    display: flex;
     justify-content: space-between;
     align-items: center;
     height: 60px;
     padding: 0 20px;
-
     position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--header-height);
-  z-index: 10000;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #f0f0f0;
+    z-index: 1000;
   }
 
-  .logo img {
-    height: 60px;              /* ajustare mărime logo */
-    width: auto;
-  }
-  nav ul {
-    display: none;
-        flex-direction: column;
-        background: #0077b6; 
-        position: absolute;
-        top: 60px;
-        right: 0;
-        width: 200px;
-        text-align: center;
-        padding: 10px;
-        border-radius: 0 0 10px 10px;
-        transition: transform 0.3s ease;
+  .logo {
+    margin-left: 0;
   }
 
-  nav ul li a:hover {
-  color: #a8ff00;
-}
-
-  nav ul li {
-    margin: 10px 0;
-  }
-
+  /* Toggle-ul pe dreapta și centrat vertical */
   .menu-toggle {
     display: block;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
     font-size: 30px;
+    color: #000;
     cursor: pointer;
-    color: white;
-    margin-left: auto;  /* împinge iconița hamburger la dreapta */
-   
+    z-index: 1001;
+  }
+
+  /* Meniu vertical centrat */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background-color: #ffffff;
+    position: absolute;
+    top: 60px;             /* sub header */
+    right: 0;
+    width: 180px;           /* mai îngust */
+    max-height: 60vh;       /* înălțime mai mică */
+    overflow-y: auto;       /* scroll dacă sunt prea multe linkuri */
+    padding: 10px 5px;      /* padding redus */
+    text-align: center;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    gap: 5px;               /* spațiu între elemente mai mic */
+    z-index: 999;
   }
 
   nav ul.active {
     display: flex;
   }
-      h2 {
-        font-size: 22px;
-      }
-      .form-container {
-        padding: 15px;
-      }
-    }
 
-  </style>
-</head>
-<body>
-<header>
-
-  <div class="logo">
-    <img src="imagini/logo-T-no-fundal.png" alt="logo">
-
-</div>
-<div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Hamburger -->
-
-  <!-- Meniu -->
-  <nav>
-    <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="servicii.html">Servicii</a></li>
-    <li><a href="platforma.html">Povestea Platformei</a></li>
-    <li><a href="colaborari.html">Chefi/Colaboratori</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="contact.html">Anunturi</a></li>
-  </ul>
-  </nav>
-</header>
-  <!-- Titlu -->
-  <h2>Anunturi - Caut un Bucătar/Eveniment</h2>
-
- <!-- Formular -->
- <div class="form-container">
-  <form action="https://formspree.io/f/meorjwjw" method="POST">
-    <label for="post">Post</label>
-    <select id="post" name="post" required>
-      <option value="">Selectează...</option>
-      <option value="Bucătar">Bucătar</option>
-      <option value="Eveniment">Eveniment</option>
-    </select>
-
-    <label for="plata_min">Plata între</label>
-    <input type="number" id="plata_min" name="plata_min" placeholder="Minim" required>
-    <input type="number" id="plata_max" name="plata_max" placeholder="Maxim" required>
-
-    <label for="program">Program</label>
-    <input type="text" id="program" name="program" placeholder="Ex: 8-16" required>
-
-    <label for="detalii">Detalii suplimentare</label>
-    <input type="text" id="detalii" name="detalii" placeholder="Ex: Experiență minim 2 ani, bucătărie internațională">
-
-    <button type="submit">Trimite</button>
-  </form>
-</div>
-
-<!-- Lista Anunțuri -->
-<div class="announcements">
-  <div class="announcement-card">
-    <h3>Bucătar</h3>
-    <p><strong>Locație:</strong> Restaurant Central, București</p>
-    <p><strong>Plata:</strong> 2000 - 3500 RON</p>
-    <p><strong>Program:</strong> 8:00 - 16:00</p>
-    <p><strong>Detalii:</strong> Se caută bucătar specializat în preparate mediteraneene. Experiență minim 3 ani.</p>
-  </div>
-
-  <div class="announcement-card">
-    <h3>Eveniment</h3>
-    <p><strong>Locație:</strong> Sala Evenimente Prestige, Cluj</p>
-    <p><strong>Plata:</strong> 2000 - 2500 RON</p>
-    <p><strong>Program:</strong> Full Day</p>
-    <p><strong>Detalii:</strong> Se organizează nuntă de 200 persoane. Se caută bucătari și personal pentru catering.</p>
-  </div>
-</div>
-
-<script>
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelector('nav ul');
-
-  // Toggle meniul la click pe buton
-  menuToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    navLinks.classList.toggle('active'); // active va afișa meniul
-  });
-
-  // Prevenim închiderea dacă se face click în meniu
-  navLinks.addEventListener('click', (e) => {
-    e.stopPropagation();
-  });
-
-  // Închide meniul dacă se face click în afara lui
-  function closeMenuIfOpen(e) {
-    if (navLinks.classList.contains('active') &&
-        !navLinks.contains(e.target) &&
-        !menuToggle.contains(e.target)) {
-      navLinks.classList.remove('active');
-    }
+  nav ul li a {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    background-color: #fff;
+    border: 2px solid #000;
+    border-radius: 20px;
+    padding: 6px 8px;       /* padding redus */
+    margin: 3px auto;       /* distanță mică între link-uri */
+    text-decoration: none;
   }
 
-  document.addEventListener('click', closeMenuIfOpen);
-  document.addEventListener('touchstart', closeMenuIfOpen);
+  nav ul li a:hover {
+    background-color: #333;
+    color: #fff;
+  }
 
-  // Închide meniul cu Escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navLinks.classList.contains('active')) {
-      navLinks.classList.remove('active');
-    }
-  });
+  /* Iconițe doar pe mobil */
+  nav ul li:nth-child(1) a::before { content: "🏠"; margin-right: 6px; }
+  nav ul li:nth-child(2) a::before { content: "📖"; margin-right: 6px; }
+  nav ul li:nth-child(3) a::before { content: "🍽️"; margin-right: 6px; }
+  nav ul li:nth-child(4) a::before { content: "👨‍🍳"; margin-right: 6px; }
+  nav ul li:nth-child(5) a::before { content: "📢"; margin-right: 6px; }
+  nav ul li:nth-child(6) a::before { content: "📝"; margin-right: 6px; }
+  nav ul li:nth-child(7) a::before { content: "✉️"; margin-right: 6px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="imagini/logo-T-no-fundal.png" alt="logo"></div>
+  <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="platforma.html">Povestea Platformei</a></li>
+      <li><a href="servicii.html">Servicii</a></li>
+      <li><a href="colaborari.html">Chef/Colaborari</a></li>
+      <li><a href="anunturi.html">Anunturi</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="contact-container">
+  <h1>Contactează-ne</h1>
+  <p>Suntem aici să răspundem oricărei întrebări și să te ajutăm să planifici experiența culinară perfectă. Ne poți găsi, de asemenea, pe rețelele de socializare sau ne poți suna direct.</p>
+
+  <div class="contact-info">
+    <a href="tel:+40712345678">📞 Sună acum: +40 712 345 678</a>
+    <a href="mailto:trainthetaste@gmail.com">✉️ contact@privatechef.com</a>
+    <a href="https://www.instagram.com/bucataras_ferdy_adrian_?igsh=ZWxnazdpbmpyeTJ0" target="_blank">📸 Instagram</a>
+    <a href="https://www.facebook.com/chef.ferdy" target="_blank">📘 Facebook</a>
+    <a href="https://wa.me/40 745 674 326" target="_blank">💬 Trimite mesaj pe WhatsApp</a>
+    <a href="https://youtube.com/@chefadrianferdi?si=6nAjrBUl1GlQAzju" target="_blank">📺 YouTube</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Private Chef. Toate drepturile rezervate.</p>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.querySelector('nav ul');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+document.addEventListener('click', (e) => {
+  if(!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+    navLinks.classList.remove('active');
+  }
+});
 </script>
+
 </body>
 </html>

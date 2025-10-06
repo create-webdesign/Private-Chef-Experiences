@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anunturi Bucătari/Evenimente</title>
+  <style>
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+  padding-top: 60px; /* pentru spațiu sub navbar fix */
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f0f0f0; /* 🔹 gri deschis */
+  padding: 15px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 1px solid #ccc;
+}
+
+/* Logo */
+.logo img {
+  height: 70px;
+  width: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Meniu principal */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+nav ul li {
+  display: inline-block;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  border: 1px solid #000;
+  padding: 8px 18px;
+  border-radius: 50px; /* 🔹 butoane ovale */
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
+}
+
+/* Hover */
+nav ul li a:hover {
+  background-color: #333;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Link activ */
+nav ul li a.active {
+  background-color: #333;
+  color: white;
+}
+
+/* Meniu mobil (opțional) */
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+#menu-checkbox:checked ~ nav ul {
+  display: flex;
+}
+    
+
+    /* Titlu */
+    h2 {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 25px;
+    }
+
+    /* Formular */
+    .form-container {
+      max-width: 500px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .form-container input, .form-container select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #080505;
+      border-radius: 8px;
+    }
+
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      background: red;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-container button:hover {
+      background: #ff6f3c;
+    }
+
+    /* Anunțuri */
+    .announcements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .announcement-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+      border-left: 6px solid #38b000;
+      transition: 0.3s;
+    }
+
+    .announcement-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .announcement-card h3 {
+      margin: 0 0 10px;
+      color: #0077b6;
+    }
+
+    .announcement-card p {
+      margin: 6px 0;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    /* Contact */
+    .contact-btn {
+      display: block;
+      width: fit-content;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background: red;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .contact-btn:hover {
+      transform: scale(1.05);
+      background-color: #ff6f3c; /* schimbă la hover */
+      color: white;
+    }
+
+     /* Footer */
+     footer {
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer a {
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 24px;
+      transition: 0.3s;
+    }
+
+    footer a.youtube { color: #ff0000; }
+    footer a.facebook { color: #1877f2; }
+    footer a.instagram { color: #e1306c; }
+    footer a.twitter { color: #1da1f2; }
+    footer a.linkedin { color: #0a66c2; }
+    footer a.whatsapp { color: #25d366; }
+
+    footer a:hover {
+      opacity: 0.7;
+    }
+    /* Media Queries */
+    @media (max-width: 768px) {
+     /* Header fix și compact */
+header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+}
+
+/* Meniu mobil vertical */
+nav ul {
+  display: none;
+  flex-direction: column;
+  background-color: #ffffff;
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 220px;
+  text-align: left;
+  padding: 15px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  gap: 6px;
+}
+
+/* Linkuri compacte, cu hover */
+nav ul li a {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;        
+  font-weight: bold;
+  font-size: 13px;         
+  color: #090b0b;          
+  background-color: #ffffff;
+  border: 2px solid #090a0a;
+  border-radius: 18px;     
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin-bottom: 3px;
+}
+
+nav ul li a:hover {
+  background-color: #333;
+  color: #ffffff;
+}
+
+/* Iconițe doar pe mobil */
+nav ul li a::before {
+  display: inline-block;
+  width: 20px; 
+  margin-right: 6px;
+  text-align: center;
+}
+
+nav ul li:nth-child(1) a::before { content: "🏠"; } /* Home */
+nav ul li:nth-child(2) a::before { content: "📖"; } /* Povestea Platformei */
+nav ul li:nth-child(3) a::before { content: "🍽️"; } /* Servicii */
+nav ul li:nth-child(4) a::before { content: "👨‍🍳"; } /* Chefii/Colaboratori */
+nav ul li:nth-child(5) a::before { content: "📢"; } /* Anunturi */
+nav ul li:nth-child(6) a::before { content: "📝"; } /* Blog */
+nav ul li:nth-child(7) a::before { content: "✉️"; } /* Contact */
+
+/* Afisare meniu la toggle */
+nav ul.active {
+  display: flex;
+}
+
+/* Hamburger icon */
+.menu-toggle {
+  display: block;
+  font-size: 28px;
+  cursor: pointer;
+  color: rgb(14, 12, 12);
+  margin-left: auto;
+}
+    }
+
+  </style>
+</head>
+<body>
+<header>
+
+  <div class="logo">
+    <img src="imagini/logo-T-no-fundal.png" alt="logo">
+
+</div>
+<div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Hamburger -->
+
+  <!-- Meniu -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="platforma.html">Povestea Platformei</a></li>
+      <li><a href="servicii.html">Servicii</a></li>
+      <li><a href="colaborari.html">Chef/Colaborari</a></li>
+      <li><a href="anunturi.html" class="active">Anunturi</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="">Contact</a></li>
+  </ul>
+  </nav>
+</header>
+  <!-- Titlu -->
+  <h2>Anunturi - Caut un Bucătar/Eveniment</h2>
+
+ <!-- Formular -->
+ <div class="form-container">
+  <form action="https://formspree.io/f/meorjwjw" method="POST">
+    <label for="post">Post</label>
+    <select id="post" name="post" required>
+      <option value="">Selectează...</option>
+      <option value="Bucătar">Bucătar</option>
+      <option value="Eveniment">Eveniment</option>
+    </select>
+
+    <label for="plata_min">Plata între</label>
+    <input type="number" id="plata_min" name="plata_min" placeholder="Minim" required>
+    <input type="number" id="plata_max" name="plata_max" placeholder="Maxim" required>
+
+    <label for="program">Program</label>
+    <input type="text" id="program" name="program" placeholder="Ex: 8-16" required>
+
+    <label for="detalii">Detalii suplimentare</label>
+    <input type="text" id="detalii" name="detalii" placeholder="Ex: Experiență minim 2 ani, bucătărie internațională">
+
+    <button type="submit">Trimite</button>
+  </form>
+</div>
+
+<!-- Lista Anunțuri -->
+<div class="announcements">
+  <div class="announcement-card">
+    <h3>Bucătar</h3>
+    <p><strong>Locație:</strong> Restaurant Central, București</p>
+    <p><strong>Plata:</strong> 2000 - 3500 RON</p>
+    <p><strong>Program:</strong> 8:00 - 16:00</p>
+    <p><strong>Detalii:</strong> Se caută bucătar specializat în preparate mediteraneene. Experiență minim 3 ani.</p>
+  </div>
+
+  <div class="announcement-card">
+    <h3>Eveniment</h3>
+    <p><strong>Locație:</strong> Sala Evenimente Prestige, Cluj</p>
+    <p><strong>Plata:</strong> 2000 - 2500 RON</p>
+    <p><strong>Program:</strong> Full Day</p>
+    <p><strong>Detalii:</strong> Se organizează nuntă de 200 persoane. Se caută bucătari și personal pentru catering.</p>
+  </div>
+</div>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('nav ul');
+
+  // Toggle meniul la click pe buton
+  menuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navLinks.classList.toggle('active'); // active va afișa meniul
+  });
+
+  // Prevenim închiderea dacă se face click în meniu
+  navLinks.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  // Închide meniul dacă se face click în afara lui
+  function closeMenuIfOpen(e) {
+    if (navLinks.classList.contains('active') &&
+        !navLinks.contains(e.target) &&
+        !menuToggle.contains(e.target)) {
+      navLinks.classList.remove('active');
+    }
+  }
+
+  document.addEventListener('click', closeMenuIfOpen);
+  document.addEventListener('touchstart', closeMenuIfOpen);
+
+  // Închide meniul cu Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+      navLinks.classList.remove('active');
+    }
+  });
+</script>
+</body>
+</html>

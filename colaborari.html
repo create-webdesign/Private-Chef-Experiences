@@ -18,76 +18,70 @@
       margin: 40px;
       background-color: #f9f9f9;
       text-align: center;
-      padding-top: 70px;
+      padding-top: 80px;
     }
 
      /* Header */
      header{
-        display: flex;
-  justify-content: space-between; /* logo stânga, meniu hamburger dreapta */
+      display: flex;
+  justify-content: space-between;
   align-items: center;
-  padding: 0 20px;
-  height: 60px;
+  background-color: #f0f0f0; /* 🔹 gri deschis */
+  padding: 15px 40px;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(90deg, #0077b6, #38b000, #0077b6);
   z-index: 1000;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border-bottom: 1px solid #ccc;
      }
 
-     nav ul {
-        list-style: none;
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-     }
-
-     nav ul li {
-        margin: 5px 15px;
-        
-     }
-
-     nav ul li a {
-        text-decoration: none;
-        color: #eef;
-        font-weight: bold;
-        transition: transform 0.3s ease;
-     }
-
-     nav ul li a:hover::after {
-  transform: translateX(-50%) scaleX(1);
-}
-
-/* Hover - schimbă culoarea textului pentru efect subtil */
-nav ul li a:hover {
-  color: #a8ff00;
-}
-
-/* Optional: link activ cu linie permanentă */
-nav ul li a.active::after {
-  transform: translateX(-50%) scaleX(1);
-  background-color: #38b000;
-}
-
-nav ul li a:hover {
-      text-decoration: underline;
-    }
-    
+     /* Logo */
 .logo img {
-    height: 75px;
-    width: auto;
+  height: 70px;
+  width: auto;
 }
 
 .logo {
-    padding: 5px 10px;
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: -7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Meniu principal */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+nav ul li {
+  display: inline-block;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  border: 1px solid #000;
+  padding: 8px 18px;
+  border-radius: 50px; /* 🔹 butoane ovale */
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
+}
+
+/* Hover */
+nav ul li a:hover {
+  background-color: #333;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Link activ */
+nav ul li a.active {
+  background-color: #333;
+  color: white;
 }
 
 .menu-toggle {
@@ -104,7 +98,7 @@ nav ul li a:hover {
     h1 {
       color: rgb(16, 14, 14); 
       font-weight: bold;
-      font-size: 35px;
+      font-size: 30px;
     }
     p {
         font-weight: bold;
@@ -129,7 +123,7 @@ nav ul li a:hover {
       width: 100%;
       padding: 8px;
       margin: 8px 0;
-      border: 1px solid #ccc;
+      border: 1px solid #0a0707;
       border-radius: 4px;
     }
 
@@ -184,54 +178,90 @@ nav ul li a:hover {
       }
 
       header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    height: 60px;
-    padding: 0 20px;
-
-    position: fixed;
+        flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: var(--header-height);
   z-index: 10000;
   }
 
   .logo img {
-    height: 60px;              /* ajustare mărime logo */
-    width: auto;
-  }
-  nav ul {
-    display: none;
-        flex-direction: column;
-        background: #0077b6; 
-        position: absolute;
-        top: 60px;
-        right: 0;
-        width: 200px;
-        text-align: center;
-        padding: 10px;
-        border-radius: 0 0 10px 10px;
-        transition: transform 0.3s ease;
-  }
-
-  nav ul li a:hover {
-  color: #a8ff00;
+  height: 60px;
+  width: auto;
 }
 
-  nav ul li {
-    margin: 10px 0;
-  }
+/* Meniu mobil vertical */
+nav ul {
+  display: none;
+  flex-direction: column;
+  background-color: #ffffff;
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 220px;
+  text-align: left;
+  padding: 15px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  gap: 6px;
+}
 
-  .menu-toggle {
-    display: block;
-    font-size: 30px;
-    cursor: pointer;
-    color: white;
-    margin-left: auto;  /* împinge iconița hamburger la dreapta */
-   
-  }
+/* Linkuri compacte, cu hover */
+nav ul li a {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;        
+  font-weight: bold;
+  font-size: 13px;         
+  color: #090b0b;          
+  background-color: #ffffff;
+  border: 2px solid #090a0a;
+  border-radius: 18px;     
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin-bottom: 3px;
+}
+
+nav ul li a:hover {
+  background-color: #333;
+  color: #ffffff;
+}
+
+/* Iconițe doar pe mobil */
+nav ul li a::before {
+  display: inline-block;
+  width: 20px; 
+  margin-right: 6px;
+  text-align: center;
+}
+
+nav ul li:nth-child(1) a::before { content: "🏠"; } /* Home */
+nav ul li:nth-child(2) a::before { content: "📖"; } /* Povestea Platformei */
+nav ul li:nth-child(3) a::before { content: "🍽️"; } /* Servicii */
+nav ul li:nth-child(4) a::before { content: "👨‍🍳"; } /* Chefii/Colaboratori */
+nav ul li:nth-child(5) a::before { content: "📢"; } /* Anunturi */
+nav ul li:nth-child(6) a::before { content: "📝"; } /* Blog */
+nav ul li:nth-child(7) a::before { content: "✉️"; } /* Contact */
+
+/* Afisare meniu la toggle */
+nav ul.active {
+  display: flex;
+}
+
+/* Hamburger icon */
+.menu-toggle {
+  display: block;
+  font-size: 28px;
+  cursor: pointer;
+  color: rgb(14, 12, 12);
+  margin-left: auto;
+}
+
 
   nav ul.active {
     display: flex;
@@ -290,12 +320,13 @@ nav ul li a:hover {
 
 <nav>
 <ul>
-<li><a href="index.html">Home</a></li>
-<li><a href="servicii.html">Servicii</a></li>
-<li><a href="platforma.html">Povestea Platformei</a></li>
-<li><a href="colaborari.html">Chef/Colaborari</a></li>
-<li><a href="blog.html">Blog</a></li>
-<li><a href="contact.html">Anunturi</a></li>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="platforma.html">Povestea Platformei</a></li>
+  <li><a href="servicii.html">Servicii</a></li>
+  <li><a href="colaborari.html" class="active">Chef/Colaborari</a></li>
+  <li><a href="anunturi.html">Anunturi</a></li>
+  <li><a href="blog.html">Blog</a></li>
+  <li><a href="">Contact</a></li>
 
 </ul>
 </nav>
