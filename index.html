@@ -105,38 +105,63 @@ nav ul li a.active {
     display: flex;
 }
 
-    /* Hero Section */
-    .hero {
+  /* Hero Section */
+.hero {
   width: 100%;
-  max-width: 800px;
   margin: 0 auto;
+  padding-top: 60px; /* cât header-ul fix */
   position: relative;
-  padding-top: 60px;  /* exact cât header-ul fix */
-  height: auto;
+  text-align: center;
 }
 
-.hero img {
+/* Container pentru imagini */
+.hero-images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
   width: 100%;
-  height: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Toate imaginile */
+.hero-images img {
   display: block;
+  height: auto;
   object-fit: contain;
 }
 
+/* Imaginea centrală */
+.hero-images img.center {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Imaginile laterale – ascunse pe mobil */
+.hero-images img.side {
+  display: none;
+}
+
+/* Textul peste imagine */
 .hero h1 {
   position: absolute;
   top: 60%;
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;
-  font-size: 18px;
-  background: rgba(0,0,0,0.6);
+  font-size: 16px;
+  background: rgba(0, 0, 0, 0.6);
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: 10px;
   text-align: center;
   max-width: 90%;
   line-height: 1.2;
 }
 
+.hero h1 {
+  display: none;
+}
     .content p {
   margin-bottom: 25px;   /* mai mult spațiu între paragrafe */
   font-size: 16px;
@@ -176,6 +201,11 @@ nav ul li a.active {
       font-size: 16px;
     }
 
+    content h2 {
+      font-family: Arial, sans-serif; /* font care suportă bold */
+    font-weight: bold; /* text îngroșat */
+    font-size: 1.1em; /* dimensiune implicită */
+    }
     /* Footer */
     footer {
       text-align: center;
@@ -283,6 +313,7 @@ nav ul.active {
   cursor: pointer;
   color: rgb(14, 12, 12);
   margin-left: auto;
+  z-index: 11000; /* peste hero */
 }
 
     
@@ -295,6 +326,7 @@ nav ul.active {
         margin-top: -5px;
         margin-right: 10px;
         font-size: 30px;
+        z-index: 11000; /* peste hero */
       }
 
       /* Checkbox trick */
@@ -314,31 +346,6 @@ nav ul.active {
     width: auto;
   }
 
-  .hero img {
-    width: 100%;
-    height: 100%;         /* ocupă tot containerul */
-    object-fit: cover; 
-  }
-
-  .hero {
-    padding-top: 50px;       /* elimină padding-ul superior */
-    height: 50vh;         /* container mai mic decât înainte */
-    position: relative;
-  }
-
-  .hero h1 {
-    font-size: 13px;        /* text mai mic și compact */
-    padding: 5px 12px;
-    line-height: 1.2;
-    max-width: 90%;          /* nu depășește imaginea */
-    background: rgba(0,0,0,0.5);
-    position: absolute;      /* rămâne suprapus peste imagine */
-    top: 70%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-  }
-
 
 .btn {
     padding: 8px 14px;     /* mai mic decât pe desktop */
@@ -356,8 +363,74 @@ nav ul.active {
     line-height: 1.5;      /* mai compact, dar lizibil */
     margin-bottom: 12px;   /* distanță mai mică între paragrafe */
   }
+
+  .content h2 {
+    font-size: 1em;
+    font-weight: bold; /* menține bold */
+  }
+
+  .hero {
+    padding-top: 60px; /* spațiu pentru header */
+    text-align: center;
+  }
+
+  .hero-images {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-images img.center {
+    width: 100%; /* ocupă toată lățimea disponibilă */
+    max-width: none; /* elimină orice limită */
+    max-height: calc(100vh - 60px); /* să nu depășească ecranul minus header */
+    height: auto;
+  }
+
+  .hero-images img.side {
+    display: none;    /* lateral ascuns pe mobil */
+  }
+
+  .hero h1 {
+    display: block;
+    position: absolute; /* sau relative, după cum vrei */
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 13px;
+    background: rgba(0,0,0,0.6);
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 90%;
+    line-height: 1.2;
+  }
 }
-    
+@media (min-width: 1024px) {
+  .hero-images img.side {
+    display: block;          /* le face vizibile */
+    width: 25%;              /* fiecare laterală ocupă 25% din lățime */
+    max-width: 300px;        /* limitează dimensiunea */
+  }
+
+  .hero-images img.center {
+    width: 45%;              /* imaginea din mijloc */
+    max-width: 500px;
+  }
+
+  .hero-images {
+    justify-content: space-between; /* le aliniază frumos în linie */
+  }
+
+  .hero {
+    max-width: 1200px;
+  }
+}
   </style>
 </head>
 <body>
@@ -374,7 +447,7 @@ nav ul.active {
         <li><a href="index.html" class="active">Home</a></li>
             <li><a href="platforma.html">Povestea Platformei</a></li>
             <li><a href="servicii.html">Servicii</a></li>
-            <li><a href="colaborari.html">Chef/Colaborari</a></li>
+            <li><a href="colaborari.html">Bucatar/Colaborari</a></li>
             <li><a href="anunturi.html">Anunturi</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -384,19 +457,26 @@ nav ul.active {
 
   <!-- Hero -->
   <section class="hero">
-    <img src="imagini/home picture.png" alt="Chef Image">
+    <div class="hero-images">
+      <img src="imagini/home.jpeg" alt="Imagine stânga" class="side left">
+      <img src="imagini/home picture.png" alt="Chef Image" class="center">
+      <img src="imagini/sushi2.jpeg" alt="Imagine dreapta" class="side right">
+    </div>
     <h1>Private Chefing & Fine Dining Experiences</h1>
   </section>
-
+  
   <!-- Content -->
   <section class="content">
-    <a href="colaborari.html" class="btn">Rezervă un Chef / Aplică ca Chef</a>
+    <a href="colaborari.html" class="btn">Rezervă un Bucatar / Aplică ca Bucatar</a>
 
-    <p>Antrenează-ți gustul cu un Bucătar la tine acasă.</p>
-    <p>Sunt bucătar de meserie pentru că iubesc mâncarea și arta de a găti. Pentru mine, gătitul nu este doar un proces, ci o experiență personală: fiecare preparat poartă cu el o parte din sufletul meu, dar și din experiența acumulată cu toate bucătăriile prin care am trecut.</p>
-    <p>Îmi doresc ca fiecare farfurie să fie mai mult decât hrană – să fie o amintire. Cred că mâncarea bună creează nostalgii, iar gustul pe care îl descoperi te va însoți mereu, reamintindu-ți de preparatele mele și de pasiunea din spatele lor.</p>
-    <p>Asta înseamnă pentru mine să Antrenăm Gustul: să transform fiecare rețetă într-o emoție, într-o poveste și într-o experiență memorabilă.</p>
-    <p>Mâncarea bună înseamnă nostalgie, iar pasiunea mea este să Antrenăm Gustul împreună.</p>
+    <h2><strong>Antrenează-ți gustul cu un Bucătar la tine acasă.</strong></h2>
+    <p>Sunt bucătar de meserie pentru că iubesc mâncarea și arta de a găti. Gătesc pentru că îmi place să mănânc, iar fiecare preparat poartă cu el o parte din sufletul meu, din experiența acumulată în toate bucătăriile în care am lucrat și din dorința de a crea noi nostalgii prin fiecare farfurie.</p>
+
+<p>Mâncarea bună creează amintiri; atunci când guști din preparatele mele, sentimentul respectiv va rămâne cu tine. Așa vei reaminti gustul preparatelor mele și, implicit, de mine. Aceasta este esența conceptului de „Antrenăm Gustul”.</p>
+
+<p>Cea mai mare recunoștință pentru mine este să câștig respectul prin ceea ce fac, prin mâncarea pe care o pregătesc și prin experiența pe care o aduc la masă. Fiecare preparat este o poveste, o emoție și o experiență memorabilă.</p>
+
+<p>Așa că haide să Antrenăm Gusturile împreună – sunt aici pentru a te ajuta să descoperi pasiunea
   </section>
 
   <!-- Footer -->
